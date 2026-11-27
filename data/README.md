@@ -58,3 +58,4 @@
 - `asset` 外部付款币种
 - `units` 实付单位
 - `kind` send、paid 或 rejected
+- `network` 退币回报所在网络，银行汇出留空

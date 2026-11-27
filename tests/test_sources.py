@@ -12,7 +12,7 @@ FIELDS = {
     'wallet_credit': ['credit', 'network', 'asset', 'from_wallet', 'seen', 'units', 'references', 'replaces'],
     'confirmation': ['evt', 'credit', 'at', 'state'],
     'refund_requests': ['refund', 'invoice', 'at', 'value'],
-    'payouts': ['fact', 'at', 'owner', 'ref', 'context', 'asset', 'units', 'kind'],
+    'payouts': ['fact', 'at', 'owner', 'ref', 'context', 'asset', 'units', 'kind', 'network'],
 }
 
 
@@ -35,9 +35,16 @@ class InputBundleTest(unittest.TestCase):
         credits = {row['credit']: row for row in records}
         _, records = read_table(DATA, 'invoices')
         invoices = {row['invoice']: row for row in records}
+        _, records = read_table(DATA, 'payouts')
+        payouts = {row['fact']: row for row in records}
         self.assertLess(refunds['R1']['at'], states['T4']['at'])
         self.assertGreater(credits['W3']['seen'], invoices['I1']['quote_expires'])
         self.assertLess(credits['W3']['seen'], invoices['I2']['quote_expires'])
+        self.assertEqual(payouts['P3']['network'], credits['W2']['network'])
+        self.assertEqual(payouts['P5']['network'], credits['W1']['network'])
+        self.assertNotEqual(credits['W4']['network'], credits['W5']['network'])
+        self.assertEqual(credits['W4']['asset'], credits['W5']['asset'])
+        self.assertEqual(credits['W4']['from_wallet'], credits['W5']['from_wallet'])
 
 
 if __name__ == "__main__":
